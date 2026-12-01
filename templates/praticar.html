@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script src="../src/js/tema.js"></script>
 <title>Modo Prática | TypeSkill</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@800&family=Poppins:wght@400;500;600;700;800&family=Roboto+Mono:wght@400;500&family=Press+Start+2P&display=swap">
 <!-- primeiro o CSS da landing (cores, botões, animações), depois o desta tela -->
 <link rel="stylesheet" href="../src/css/global.css">
 <link rel="stylesheet" href="../src/css/praticar.css">
@@ -244,36 +244,87 @@
   </main>
 </div>
 
-<!-- janela de resultado (abre quando o tempo acaba) -->
+<!-- janela de resultado (abre quando o tempo acaba)
+     Dois jeitos, preenchidos pelo praticar.js (parte 13):
+     - sucesso: selo verde, "Atividade concluída!", troféu na ilha (ou placa ✓),
+                conquista nova, XP, precisão/velocidade e "Continuar"
+     - quase lá: placa ✗, objetivo × seu resultado (com barra), métricas e "Tentar novamente" -->
 <dialog class="resultado" id="resultado" aria-labelledby="r-titulo">
-  <div class="resultado__estrelas" id="r-estrelas"></div>
-  <h2 id="r-titulo">Sessão concluída!</h2>
+  <button class="resultado__fechar" id="r-fechar" type="button" aria-label="Fechar e começar outra sessão">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+
+  <svg class="resultado__selo" id="r-selo" viewBox="0 0 40 40" aria-hidden="true">
+    <circle cx="20" cy="20" r="20"/>
+    <path d="m11.5 20.5 6 6 11-12"/>
+  </svg>
+  <h2 id="r-titulo" class="resultado__titulo">
+    <span class="resultado__brilho" aria-hidden="true">✨</span>
+    <span id="r-titulo-texto">Atividade concluída!</span>
+    <span class="resultado__brilho" aria-hidden="true">✨</span>
+  </h2>
   <p class="resultado__sub" id="r-sub"></p>
-  <p class="resultado__recorde" id="r-recorde" hidden>Novo recorde de velocidade!</p>
 
-  <div class="resultado__numeros">
-    <div><strong id="r-ppm">0</strong><span>PPM</span></div>
-    <div><strong id="r-precisao">0%</strong><span>Precisão</span></div>
-    <div><strong id="r-erros">0</strong><span>Erros</span></div>
-    <div><strong id="r-combo">0</strong><span>Maior combo</span></div>
-  </div>
+  <div class="resultado__estrelas" id="r-estrelas"></div>
+  <img class="resultado__ilustracao" id="r-ilustracao" src="../public/img/trofeu.png" width="150" height="146" alt="">
+  <p class="resultado__recorde" id="r-recorde" hidden>🚀 Novo recorde de velocidade!</p>
 
-  <p class="resultado__xp">+<span id="r-xp">0</span> XP</p>
+  <!-- quase lá: objetivo da atividade × seu resultado -->
+  <section class="resultado__objetivo" id="r-objetivo" aria-label="Objetivo e resultado" hidden>
+    <div>
+      <h3 class="objetivo__titulo">Objetivo da atividade</h3>
+      <p class="objetivo__texto" id="r-meta-texto"></p>
+    </div>
+    <div class="objetivo__progresso">
+      <h3 class="objetivo__titulo">Seu resultado</h3>
+      <p class="objetivo__texto" id="r-meta-feito"></p>
+      <div class="barra-r" id="r-meta-barra" role="progressbar" aria-label="Progresso em relação ao objetivo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="barra-r__preenchimento" id="r-meta-preenchimento"></div>
+      </div>
+    </div>
+    <p class="objetivo__falta" id="r-falta"></p>
+  </section>
+
+  <!-- nova conquista (medalha nova ou prêmio de combo desta sessão) -->
+  <section class="resultado__conquista" id="r-conquista" hidden>
+    <img src="../public/img/medalha.png" width="42" height="39" alt="">
+    <h3 class="conquista__selo">Nova conquista!</h3>
+    <div class="conquista__detalhes">
+      <p class="conquista__nome" id="r-conquista-nome"></p>
+      <p class="conquista__descricao" id="r-conquista-desc"></p>
+    </div>
+  </section>
+
+  <!-- recompensas -->
+  <ul class="resultado__premios" aria-label="Recompensas">
+    <li class="premios__item premios__item--xp"><span aria-hidden="true">⭐</span><span>+<span id="r-xp">0</span> XP</span></li>
+    <li class="premios__item premios__item--combo"><span aria-hidden="true">🔥</span><span>Combo <span id="r-combo">0</span></span></li>
+  </ul>
   <p class="resultado__detalhe" id="r-xp-detalhe"></p>
-  <div class="resultado__premios">
-    <p class="resultado__rotulo">Prêmios da sessão</p>
-    <div class="resultado__lista" id="r-premios"></div>
-  </div>
-  <p class="resultado__treinar"><span>Teclas para treinar:</span> <span id="r-teclas"></span></p>
 
-  <!-- resultado da missão (só aparece quando veio de Missões) -->
-  <div class="resultado__missao" id="r-missao" hidden></div>
+  <!-- métricas -->
+  <dl class="resultado__metricas">
+    <div class="metricas__item">
+      <dt>Precisão</dt>
+      <dd class="metricas__valor metricas__valor--precisao" id="r-precisao">0%</dd>
+      <dd class="nota nota--precisao" id="r-precisao-nota"></dd>
+    </div>
+    <div class="metricas__item">
+      <dt>Velocidade</dt>
+      <dd class="metricas__valor metricas__valor--velocidade" id="r-ppm">0 PPM</dd>
+      <dd class="nota nota--velocidade" id="r-ppm-nota"></dd>
+    </div>
+  </dl>
+  <p class="resultado__treinar" id="r-treinar"><span>Teclas para treinar:</span> <span id="r-teclas"></span></p>
 
-  <div class="resultado__acoes">
-    <a class="btn-pessego" id="r-sair" href="inicio.html">Sair</a>
-    <button class="btn-laranja" id="r-nova" type="button">Nova sessão</button>
-    <a class="btn-laranja" id="r-proxima" href="missoes.html" hidden>Próxima</a>
-  </div>
+  <nav class="resultado__acoes" aria-label="Próximos passos">
+    <a class="botao-r botao-r--secundario" id="r-sair" href="inicio.html">
+      <span id="r-sair-texto">Voltar ao início</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8M5 9.5V21h14V9.5M10 21v-6h4v6"/></svg>
+    </a>
+    <button class="botao-r botao-r--primario" id="r-nova" type="button">Tentar novamente</button>
+    <a class="botao-r botao-r--primario" id="r-proxima" href="missoes.html" hidden>Continuar</a>
+  </nav>
 </dialog>
 
 <!-- primeiro os textos, depois o jogo -->

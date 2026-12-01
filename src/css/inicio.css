@@ -320,7 +320,19 @@ img { display: block; }
 .metric__delta--down { color: #e5484d; }
 
 /* mapa de ilhas do mundo atual (mundos.js) */
-.world .world__map { position: static; transform: none; width: 100%; max-width: none; height: auto; -webkit-mask-image: none; mask-image: none; margin-right: var(--inset); }
-.world .mundo { background: none; }
-.world .mundo__svg { padding-top: 22px; }
-.world.mundo--vulcao { color: #fff; }
+/* o cartão vira uma moldura e o mapa (com céu e cenário próprios) fica grande dentro dele */
+.world { background: var(--card); border: 1px solid var(--border); padding: 22px var(--inset) var(--inset); gap: 14px; }
+.world .world__info { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding-bottom: 0; }
+.world .world__info h2 { margin-bottom: 10px; }
+.world .world__progress .bar { background: var(--track, #eceef3); }
+.world .world__map { position: static; transform: none; width: 100%; max-width: none; height: auto; -webkit-mask-image: none; mask-image: none; margin: 0; }
+.world__jogar {
+  display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px;
+  border: 3px solid #1d1b26; border-radius: 12px; background: #ff5a00; color: #fff;
+  font-weight: 800; font-size: 15px; text-decoration: none; box-shadow: 0 4px 0 #1d1b26;
+  transition: transform .1s, box-shadow .1s;
+}
+.world__jogar:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #1d1b26; }
+.world__jogar:active { transform: translateY(3px); box-shadow: 0 1px 0 #1d1b26; }
+.world__jogar[hidden] { display: none; }
+@media (max-width: 700px) { .world .world__info { flex-direction: column; align-items: stretch; } .world__jogar { justify-content: center; } }

@@ -167,27 +167,85 @@ span.medalha--p { width: 38px; height: 41px; }
 span.medalha--g { width: 76px; height: 81px; }
 span.medalha--bloqueada { filter: grayscale(1); opacity: .4; }
 
-/* ---------- Mundo: mapa de ilhas flutuantes ---------- */
-.mundo { position: relative; border-radius: 14px; overflow: hidden; background: linear-gradient(#cfeaff, #eaf6ff); }
-.mundo--deserto { background: linear-gradient(#ffe2b8, #fff4e3); }
-.mundo--neve { background: linear-gradient(#dfe9f7, #f6f9fd); }
-.mundo--vulcao { background: linear-gradient(#3b2f4f, #6a4560); }
-.mundo__nome { position: absolute; top: 10px; left: 14px; z-index: 1; margin: 0; padding: 4px 10px; border-radius: 99px; background: rgba(255, 255, 255, .8); color: #16161d; font-size: .72rem; font-weight: 700; letter-spacing: .02em; }
-.mundo__rolagem { overflow-x: auto; scrollbar-width: thin; }
-.mundo__svg { display: block; max-width: none; height: auto; margin: 0 auto; padding: 28px 8px 6px; box-sizing: content-box; }
-.mundo__caminho { fill: none; stroke: #5d5d6b; stroke-width: .9; stroke-dasharray: 2 1.6; opacity: .55; }
-.mundo--vulcao .mundo__caminho { stroke: #ffb27d; opacity: .7; }
-.mundo__ilha { transition: transform .2s; transform-box: fill-box; }
-.mundo a .mundo__ilha:hover { transform: translateY(-1.5px); }
+/* ---------- Mundo: mapa de ilhas flutuantes (mundos.js) ---------- */
+.mundo {
+  --ceu1: #9fd8ff; --ceu2: #e4f5ff; --longe: #9ed49a; --perto: #6cbf6f; --mar: #ffffff; --nuvem: #ffffff;
+  --sol: #ffd84a; --trilha: #fff; --etiqueta: rgba(255, 255, 255, .92); --texto: #1d1b26;
+  position: relative; border-radius: 16px; overflow: hidden;
+  background: linear-gradient(var(--ceu1), var(--ceu2) 75%);
+  border: 3px solid #1d1b26; box-shadow: 0 5px 0 rgba(29, 27, 38, .18);
+}
+.mundo--deserto { --ceu1: #ffc98a; --ceu2: #fff1d6; --longe: #f1c27a; --perto: #e3a857; --sol: #fff3a6; }
+.mundo--neve { --ceu1: #b9d3f2; --ceu2: #eef5fc; --longe: #8ea3c2; --perto: #dfe8f4; --sol: #fff6c2; }
+.mundo--vulcao { --ceu1: #3a2140; --ceu2: #8a3b3b; --longe: #2b1f33; --perto: #3b2b40; --mar: #6b5560; --nuvem: #a68a98; --sol: #ffb27d; --etiqueta: rgba(29, 27, 38, .78); --texto: #fff; }
+.mundo__rolagem { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+.mundo__svg { display: block; max-width: none; height: auto; margin: 0 auto; overflow: visible; font-family: "Poppins", system-ui, sans-serif; }
+
+/* placar do mundo (em cima, à direita) */
+.mundo__hud { position: absolute; top: 10px; right: 12px; left: 12px; z-index: 2; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; pointer-events: none; }
+.mundo__chip { padding: 5px 11px; border: 2px solid #1d1b26; border-radius: 10px; background: #fff; color: #1d1b26; font-size: .78rem; font-weight: 800; box-shadow: 0 3px 0 #1d1b26; }
+.mundo__chip--nome { margin-right: auto; background: #1d1b26; color: #fff; }
+.mundo__chip--ok { background: #ffc928; }
+
+/* cenário */
+.mundo__sol { fill: var(--sol); }
+.mundo__sol-brilho { fill: #fff; opacity: .7; }
+.mundo__longe { fill: var(--longe); }
+.mundo__perto { fill: var(--perto); }
+.mundo__piramide { fill: #e9b264; }
+.mundo__neve-topo { fill: #fff; }
+.mundo__mar { fill: var(--mar); opacity: .95; }
+.mundo__nuvem { color: var(--nuvem); opacity: .9; animation: mundo-nuvem 70s linear infinite; }
+.mundo__passaros { color: #1d1b26; opacity: .55; animation: mundo-passaros 9s ease-in-out infinite; }
+.mundo__floco { fill: #fff; animation: mundo-floco 6s linear infinite; }
+.mundo__brasa { fill: #ffb020; animation: mundo-brasa 5s linear infinite; }
+.mundo__lava-topo { fill: #ff6a00; }
+.mundo__fumaca { fill: #6d5a68; opacity: .7; transform-box: fill-box; animation: mundo-fumaca 3.9s ease-out infinite; }
+@keyframes mundo-nuvem { from { transform: translateX(-60px); } to { transform: translateX(160px); } }
+@keyframes mundo-passaros { 50% { transform: translate(14px, -3px); } }
+@keyframes mundo-floco { from { transform: translateY(-10px); } to { transform: translate(6px, 60px); } }
+@keyframes mundo-brasa { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translate(4px, -50px); opacity: 0; } }
+@keyframes mundo-fumaca { 0% { transform: translateY(0) scale(.6); opacity: .8; } 100% { transform: translate(6px, -22px) scale(1.8); opacity: 0; } }
+
+/* trilha */
+.mundo__trilha-fundo { fill: none; stroke: rgba(29, 27, 38, .25); stroke-width: 3.2; stroke-linecap: round; }
+.mundo__caminho { fill: none; stroke: var(--trilha); stroke-width: 1.6; stroke-dasharray: 2.2 2; stroke-linecap: round; }
+.mundo__caminho--feito { stroke: #ffc928; stroke-dasharray: none; }
+
+/* ilhas */
+.mundo__ilha { cursor: default; }
 .mundo a { cursor: pointer; }
-.mundo__ilha--atual { animation: ilha-flutua 2.4s ease-in-out infinite; }
-@keyframes ilha-flutua { 50% { transform: translateY(-1.6px); } }
-.mundo__placa circle { stroke: #fff; stroke-width: .9; }
-.mundo__placa text { fill: #fff; font: 700 6px "Poppins", system-ui, sans-serif; text-anchor: middle; dominant-baseline: central; }
-.mundo__placa path { fill: none; stroke: #fff; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
-.mundo__placa--feita circle { fill: #1d1b26; }
-.mundo__placa--atual circle { fill: #ff5a00; }
+.mundo a:focus-visible { outline: none; }
+.mundo__flutua { transform-box: fill-box; animation: ilha-flutua 3.2s ease-in-out infinite; }
+.mundo__ilha--bloqueada .mundo__flutua { animation: none; }
+.mundo a:hover .mundo__flutua, .mundo a:focus-visible .mundo__flutua { animation: none; transform: translateY(-2.5px); transition: transform .15s; }
+.mundo a:focus-visible .mundo__num { text-decoration: underline; }
+@keyframes ilha-flutua { 50% { transform: translateY(-1.4px); } }
+.mundo__aura { fill: #ffc928; opacity: .45; transform-box: fill-box; transform-origin: center; animation: mundo-aura 1.6s ease-in-out infinite; }
+@keyframes mundo-aura { 50% { opacity: .15; transform: scale(1.25); } }
+.mundo__heroi { animation: mundo-pulo .9s ease-in-out infinite; transform-box: fill-box; }
+@keyframes mundo-pulo { 50% { transform: translateY(-1.6px); } }
+.mundo__jogar { animation: mundo-pulo 1.2s ease-in-out infinite; }
+.mundo__brilhos { fill: #fff6b0; animation: mundo-pisca 1.1s steps(2) infinite; }
+@keyframes mundo-pisca { 50% { opacity: .2; } }
+.mundo--completo .mundo__ilha--bau .mundo__flutua { filter: drop-shadow(0 0 3px rgba(255, 201, 40, .9)); }
+
+/* plaquinhas, cadeado e etiquetas */
+.mundo__placa circle { stroke: #1d1b26; stroke-width: .8; }
 .mundo__placa--bloqueada circle { fill: #5d5d6b; }
+.mundo__cadeado { fill: #fff; }
+.mundo__cadeado-arco { fill: none; stroke: #fff; stroke-width: .8; }
+.mundo__etiqueta rect { fill: #fff; stroke: #1d1b26; stroke-width: .7; }
+.mundo__etiqueta text { fill: #1d1b26; font-size: 3.4px; font-weight: 800; text-anchor: middle; dominant-baseline: central; letter-spacing: .1px; }
+.mundo__etiqueta--jogar rect { fill: #ff5a00; }
+.mundo__etiqueta--jogar text { fill: #fff; }
+.mundo__num, .mundo__nome-licao { text-anchor: middle; paint-order: stroke; stroke: var(--etiqueta); stroke-linejoin: round; fill: var(--texto); }
+.mundo__num { font-size: 4.2px; font-weight: 800; stroke-width: 1.6px; }
+.mundo__nome-licao { font-size: 3.1px; font-weight: 600; stroke-width: 1.4px; }
+.mundo__ilha--bloqueada .mundo__num, .mundo__ilha--bloqueada .mundo__nome-licao { opacity: .7; }
+.mundo__ilha--feita .mundo__num { fill: #1f8a4c; }
+.mundo--vulcao .mundo__ilha--feita .mundo__num { fill: #7dffa8; }
+.mundo__ilha--atual .mundo__num { fill: #ff5a00; }
 
 /* botão de modo noturno no menu (fica acima do Sair) */
 .sidebar__tema {
@@ -199,3 +257,13 @@ span.medalha--bloqueada { filter: grayscale(1); opacity: .4; }
 .sidebar__tema:hover { color: var(--app-laranja); background: rgba(255, 90, 0, .06); }
 .sidebar__tema[aria-pressed="true"] svg { fill: currentColor; }
 @media (max-width: 900px) { .sidebar__tema { margin: 0 0 0 auto; padding: 8px 12px; } .sidebar__tema span { display: none; } }
+
+/* quem pediu menos movimento no sistema: o mundo fica parado */
+@media (prefers-reduced-motion: reduce) { .mundo * { animation: none !important; } }
+
+/* celular: o placar do mundo fica em cima do mapa (não cobre as ilhas) e o mapa rola para o lado */
+@media (max-width: 700px) {
+  .mundo__hud { position: static; justify-content: flex-start; padding: 10px 10px 0; gap: 6px; }
+  .mundo__chip { font-size: .72rem; padding: 4px 9px; }
+  .mundo__chip--nome { margin-right: 0; width: 100%; text-align: center; }
+}

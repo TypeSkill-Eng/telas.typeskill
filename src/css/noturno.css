@@ -30,26 +30,31 @@ html.tema-escuro body { background: var(--app-fundo); color: var(--app-texto); }
 html.tema-escuro .sidebar { box-shadow: none; }
 html.tema-escuro .sidebar__item:hover { background: #262735; }
 html.tema-escuro .avatar { border-color: #000; }
-html.tema-escuro .mundo { background: linear-gradient(#16263a, #213650); }
-html.tema-escuro .mundo--deserto { background: linear-gradient(#33241a, #4a3322); }
-html.tema-escuro .mundo--neve { background: linear-gradient(#1b2636, #2b3a52); }
-html.tema-escuro .mundo__nome { background: rgba(0, 0, 0, .45); color: #fff; }
-html.tema-escuro .mundo__caminho { stroke: #a2a5b3; }
-html.tema-escuro .mundo__placa circle { stroke: #1c1d27; }
+/* mundos à noite: céu escuro, sol vira lua, nuvens azuladas */
+html.tema-escuro .mundo {
+  --ceu1: #0d1628; --ceu2: #26395a; --longe: #23453a; --perto: #1b3a2b; --mar: #3a4a68; --nuvem: #55678a;
+  --sol: #eef0f6; --trilha: #cfd3e0; --etiqueta: rgba(14, 16, 26, .85); --texto: #fff;
+  border-color: #000; box-shadow: 0 5px 0 rgba(0, 0, 0, .4);
+}
+html.tema-escuro .mundo--deserto { --ceu1: #1b1530; --ceu2: #4d3427; --longe: #6b4a2e; --perto: #523820; }
+html.tema-escuro .mundo--deserto .mundo__piramide { fill: #7a5532; }
+html.tema-escuro .mundo--neve { --ceu1: #0f1829; --ceu2: #2c3c56; --longe: #3c4b65; --perto: #6a7b98; }
+html.tema-escuro .mundo--neve .mundo__neve-topo { fill: #dfe7f2; }
+html.tema-escuro .mundo--vulcao { --ceu1: #1d1124; --ceu2: #5c2630; --longe: #2b1f33; --perto: #3b2b40; --mar: #4a3a45; --nuvem: #8a7080; }
+html.tema-escuro .mundo__sol-brilho { fill: #c9ccd8; opacity: 1; }
+html.tema-escuro .mundo__passaros { display: none; }
+html.tema-escuro .mundo__chip { background: #2b2c3a; color: #fff; border-color: #000; box-shadow: 0 3px 0 #000; }
+html.tema-escuro .mundo__chip--nome { background: #000; }
+html.tema-escuro .mundo__chip--ok { background: #ffc928; color: #1d1b26; }
+html.tema-escuro .mundo__ilha--feita .mundo__num { fill: #7dffa8; }
+html.tema-escuro .mundo__placa circle, html.tema-escuro .mundo__etiqueta rect { stroke: #000; }
 html.tema-escuro .toast-medalha { background: #2b2c3a; box-shadow: 0 14px 30px rgba(0, 0, 0, .5); }
 
 /* ---------- 3. Início ---------- */
 html.tema-escuro .topbar__hello p, html.tema-escuro .stat__label, html.tema-escuro .task__desc,
 html.tema-escuro .lesson-card__desc, html.tema-escuro .achievement p { color: #c4c6d0; }
-html.tema-escuro .world { color: #f1f1f5; }
-/* cartão "Mundo" do Início: o fundo do cartão inteiro fica escuro (o céu da noite)
-   e o mapa por dentro fica transparente, para não sobrar faixa clara em volta */
-html.tema-escuro .world { background: linear-gradient(#16263a, #213650); }
-html.tema-escuro .world.mundo--deserto { background: linear-gradient(#33241a, #4a3322); }
-html.tema-escuro .world.mundo--neve { background: linear-gradient(#1b2636, #2b3a52); }
-html.tema-escuro .world.mundo--vulcao { background: linear-gradient(#2a2138, #4a3045); }
-html.tema-escuro .world .mundo { background: none; }
-html.tema-escuro .world .world__progress .bar { background: rgba(255, 255, 255, .18); }
+html.tema-escuro .world { color: #f1f1f5; background: var(--card); border-color: var(--border); }
+html.tema-escuro .world__jogar { border-color: #000; box-shadow: 0 4px 0 #000; }
 html.tema-escuro .world__progress .bar, html.tema-escuro .continue__bar { background: #2c2d3b; }
 html.tema-escuro .lesson-card { background: #17352a; }
 html.tema-escuro .challenge { border-color: #2c2d3b; }
@@ -76,9 +81,21 @@ html.tema-escuro .k.acertou { background: #2a2b37; color: #e8e6ef; }
 html.tema-escuro .k.errou { background: #7a2a2a; color: #fff; }
 html.tema-escuro .k__alt { color: #9a97a6; }
 html.tema-escuro .pratica__pausa { background: rgba(18, 18, 25, .85); }
-html.tema-escuro .resultado__missao[data-tipo="ok"] { background: #15332a; color: #6fe0ae; }
-html.tema-escuro .resultado__missao[data-tipo="faltou"] { background: #3a2618; color: #ffb27d; }
-html.tema-escuro .resultado { background: #1c1d27; color: #f1f1f5; }
+html.tema-escuro .resultado { background: #1c1d27; color: #f1f1f5; --laranja-claro-r: #3a2618; --borda-r: #33354a; --suave-r: #a2a5b3; }
+html.tema-escuro .resultado__fechar:hover { background: rgba(255, 255, 255, .08); }
+html.tema-escuro .resultado__estrelas svg { color: #3a3c4e; }
+html.tema-escuro .resultado__estrelas svg.ganhou { color: var(--ouro); }
+html.tema-escuro .objetivo__falta { color: #ffb27d; }
+html.tema-escuro .barra-r { background: #2c2d3b; }
+html.tema-escuro .resultado__conquista { background: #2e2350; }
+html.tema-escuro .conquista__selo { color: #b48cff; }
+html.tema-escuro .resultado__premios { background: #3a3018; border-color: #5a4a22; }
+html.tema-escuro .premios__item + .premios__item { border-left-color: #5a4a22; }
+html.tema-escuro .premios__item--xp { color: #ffa25a; }
+html.tema-escuro .premios__item--combo { color: #4fd3df; }
+html.tema-escuro .botao-r--secundario { background: #262735; border-color: #3a3c4e; color: #f1f1f5; }
+html.tema-escuro .botao-r--secundario:hover { background: #2e2f3f; }
+html.tema-escuro .botao-r:focus-visible { outline-color: #fff; }
 
 /* ---------- 6. Conquistas, Progresso, Certificados, Perfil, Configurações ---------- */
 html.tema-escuro .botao-t--claro, html.tema-escuro .filtro, html.tema-escuro .segmento button,
@@ -91,7 +108,7 @@ html.tema-escuro .segmento button[aria-pressed="true"] { background: var(--laran
 html.tema-escuro .filtro[aria-pressed="true"] { background: #3a2618; color: #ff9a52; border-color: #5a3a22; }
 html.tema-escuro .chave span { background: #3a3c4f; }
 html.tema-escuro .chave input:checked + span { background: var(--laranja); }
-html.tema-escuro .cartao-t, html.tema-escuro .numero, html.tema-escuro .cert { box-shadow: none; }
+html.tema-escuro .cartao-t, html.tema-escuro .numero { box-shadow: none; }
 html.tema-escuro .conquista--ok { background: linear-gradient(135deg, #2a2018, #1c1d27); border-color: #4a3322; }
 html.tema-escuro .g-grade { stroke: #2c2d3b; }
 html.tema-escuro .g-eixo { fill: #7d8091; }
@@ -108,15 +125,25 @@ html.tema-escuro .cal-dia--f { background: transparent; border-color: #2c2d3b; }
 html.tema-escuro .tipos__trilho { background: #262735; }
 html.tema-escuro .teclas-erro kbd { background: #262735; border-color: #3a3c4f; box-shadow: 0 3px 0 #3a3c4f; color: #f1f1f5; }
 html.tema-escuro .perfil-numeros li, html.tema-escuro .avatar-montar { background: #23242f; }
-html.tema-escuro .cert__selo { background: #262735; }
-html.tema-escuro .cert--final { background: linear-gradient(160deg, #2a2018, #1c1d27 60%); border-color: #4a3322; }
-html.tema-escuro .cert-aviso { background: #3a2618; color: #ffb27d; }
+html.tema-escuro .aviso-t.cert-aviso { background: #3a2618; color: #ffb27d; }
 html.tema-escuro .janela { background: #1c1d27; color: #f1f1f5; }
-html.tema-escuro .cert-janela { background: #121219; }
 html.tema-escuro .aviso-t { background: #15332a; color: #6fe0ae; }
 html.tema-escuro .aviso-t--erro { background: #3a1c1e; color: #ff8a8e; }
 html.tema-escuro .selo-missao { background: #3a2618; color: #ff9a52; }
-/* o certificado continua claro: é um "papel" para imprimir */
+/* Certificados: galeria, busca e janelas escuras; o certificado continua claro (é um "papel") */
+html.tema-escuro .busca input, html.tema-escuro .ordem select { background-color: #23242f; border-color: #3a3c4f; color: #f1f1f5; }
+html.tema-escuro .ordem select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1f1f5' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E"); }
+html.tema-escuro .cert-card { box-shadow: none; }
+html.tema-escuro .cert-card::after { background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .12), transparent 55%); }
+html.tema-escuro .cert-card--bloqueado { background: #191a23; border-color: #3a3c4f; }
+html.tema-escuro .selo-nota, html.tema-escuro .modal__dados li, html.tema-escuro .compartilhar { background: #3a2618; border-color: #5a3a22; color: #ffb27d; }
+html.tema-escuro .modal__dados li { color: #f1f1f5; }
+html.tema-escuro .modal__fechar { background: #23242f; border-color: #3a3c4f; }
+html.tema-escuro .modal--cheio { background: transparent; }
+html.tema-escuro .acao--claro { background: #2a1f18; border-color: #5a3a22; color: #ff9a52; }
+html.tema-escuro .acao--claro:hover, html.tema-escuro .acao--claro[aria-expanded="true"] { background: #3a2618; }
+html.tema-escuro .compartilhar__botoes button { background: #23242f; border-color: #5a3a22; color: #f1f1f5; }
+html.tema-escuro .aviso-cert { background: #f1f1f5; color: #16161d; }
 
 /* ---------- 7. Login, cadastro e código (já são escuros; só o que é claro) ---------- */
 html.tema-escuro .codigo-campo { background: #23242f; color: #f1f1f5; border-color: #3a3c4f; }

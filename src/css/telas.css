@@ -229,55 +229,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .cert-contagem b { color: var(--texto); }
 .cert-aviso { background: var(--laranja-suave); color: #a34700; }
 .cert-aviso a, .cert-aviso b { color: inherit; }
-.cert-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-.cert {
-  display: flex; flex-direction: column; gap: 10px; padding: 22px;
-  background: var(--cartao); border: 1px solid var(--borda); border-radius: var(--raio);
-}
-.cert h2 { font-size: 1rem; }
-.cert p { flex: 1; color: var(--suave); font-size: .8rem; }
-.cert small { color: var(--suave); font-size: .74rem; }
-.cert .botao-t { margin-top: 6px; }
-.cert__selo { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: #f1f1f5; font-size: 26px; filter: grayscale(1); }
-.cert--ok .cert__selo { background: linear-gradient(145deg, #ffe58a, #ffb020); filter: none; box-shadow: 0 6px 16px rgba(224, 161, 0, .3); }
-.cert--ok small { color: var(--verde); font-weight: 600; }
-.cert--final { border-color: #ffd5b5; background: linear-gradient(160deg, #fff6ef, #fff 60%); }
-
-.cert-janela { width: min(860px, calc(100vw - 32px)); background: #f4f5f9; }
-.cert-acoes { padding: 0 20px 20px; }
-.certificado { padding: 20px; }
-.certificado__borda {
-  position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px;
-  padding: 40px 48px 30px; border-radius: 6px; text-align: center;
-  background: #fffdf8; border: 3px double #e0a100; outline: 10px solid #fff; box-shadow: 0 0 0 11px #f0e3c4;
-  font-family: "Poppins", sans-serif;
-}
-.certificado__topo { display: flex; align-items: center; gap: 8px; font-size: 1.3rem; font-weight: 700; }
-.certificado__topo img { width: 34px; }
-.certificado__topo b { color: var(--laranja); }
-.certificado__rotulo { margin-top: 8px; color: #b07c00; font-size: .8rem; font-weight: 600; letter-spacing: .3em; text-transform: uppercase; }
-.certificado__certifica { color: var(--suave); font-size: .9rem; }
-.certificado__nome { padding: 0 24px 6px; border-bottom: 2px solid #f0e3c4; font-size: 2.1rem; font-weight: 700; letter-spacing: -.01em; }
-.certificado__texto { max-width: 560px; color: #3a3b46; font-size: .95rem; line-height: 1.55; }
-.certificado__numeros { display: flex; align-items: center; gap: 36px; margin-top: 10px; }
-.certificado__numeros div { display: flex; flex-direction: column; }
-.certificado__numeros small { color: var(--suave); font-size: .72rem; }
-.certificado__numeros b { font-size: 1.2rem; }
-.certificado__selo { display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; font-size: 34px; background: radial-gradient(circle at 35% 30%, #fff8 0 18%, transparent 19%), linear-gradient(145deg, #ffe58a, #e0a100); box-shadow: 0 0 0 5px #fff5d6, 0 6px 16px rgba(224, 161, 0, .35); }
-.certificado__rodape { display: flex; justify-content: space-between; gap: 16px; width: 100%; margin-top: 18px; padding-top: 12px; border-top: 1px solid #f0e3c4; color: var(--suave); font-size: .74rem; }
-.certificado__rodape b { color: var(--texto); }
-
-/* na impressão sai só o certificado, em uma folha deitada */
-@media print {
-  @page { size: A4 landscape; margin: 10mm; }
-  body * { visibility: hidden !important; }
-  .cert-janela, .cert-janela .certificado, .cert-janela .certificado * { visibility: visible !important; }
-  .cert-janela { position: absolute; inset: 0; width: 100%; max-width: none; margin: 0; padding: 0; box-shadow: none; background: #fff; }
-  .cert-janela::backdrop { display: none; }
-  .cert-acoes { display: none; }
-  .certificado { padding: 0; }
-  .certificado__borda { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-}
+/* galeria, certificado desenhado e janelas: ver certificados.css */
 
 /* =========================================================
    PERFIL
@@ -324,9 +276,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .perfil-cartao { position: static; }
   .c-niveis { grid-template-columns: repeat(2, 1fr); }
   .c-proxima { flex-direction: column; align-items: flex-start; }
-  .certificado__borda { padding: 28px 18px 20px; }
-  .certificado__nome { font-size: 1.5rem; }
-  .certificado__numeros { gap: 16px; }
 }
 
 /* Perfil: escolha do personagem */

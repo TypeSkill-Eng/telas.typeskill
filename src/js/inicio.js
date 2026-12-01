@@ -30,6 +30,14 @@
     return { id: l.id, nome: l.nome, link: 'praticar.html?missao=' + l.id,
       estado: Curso.concluida(l.id) ? 'feita' : (atual && atual.id === l.id ? 'atual' : 'bloqueada') };
   }), { titulo: false, linkPremio: 'certificados.html' });
+  // botão grande "Jogar" leva direto para a lição atual
+  if (atual) {
+    $('mundo-jogar').href = 'praticar.html?missao=' + atual.id;
+    $('mundo-jogar').textContent = '▶ Jogar ' + atual.id + ' · ' + atual.nome;
+  } else {
+    $('mundo-jogar').href = 'certificados.html';
+    $('mundo-jogar').textContent = '🏆 Ver certificados';
+  }
 
   // ---------- Missão atual ----------
   if (atual) {

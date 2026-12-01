@@ -103,6 +103,17 @@
     return Math.round((v + p) * 50);
   }
 
+  // estrelas de uma lição (0 a 3), mostradas nos mundos:
+  //   1 = concluiu   2 = e passou 20% da meta de PPM   3 = e fez 98% de precisão
+  function estrelas(id) {
+    var l = licao(id), r = ler()[id];
+    if (!l || !r || !r.concluida) return 0;
+    var n = 1;
+    if (r.melhorPpm >= l.ppm * 1.2) n++;
+    if (n === 2 && r.melhorPrecisao >= Math.max(98, l.precisao)) n++;
+    return n;
+  }
+
   // ---------- salvar o resultado de uma sessão de missão ----------
   // devolve { concluiu, agoraConcluiu, faltou: [...] }
   function registrar(id, ppm, precisao, tempoMs) {
@@ -144,7 +155,7 @@
   window.Curso = {
     CURSO: CURSO, TODAS: TODAS,
     conta: conta, licao: licao, concluida: concluida, aberta: aberta,
-    proxima: proxima, atual: atual, porcentagem: porcentagem,
+    proxima: proxima, atual: atual, porcentagem: porcentagem, estrelas: estrelas,
     registrar: registrar, resumo: resumo, dados: ler
   };
 })();

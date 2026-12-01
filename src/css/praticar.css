@@ -428,40 +428,128 @@
   to   { transform: translate(var(--dx), var(--dy)) rotate(var(--giro)); opacity: 0; }
 }
 
-/* ---------- 11. Janela de resultado ---------- */
+/* ---------- 11. Janela de resultado ----------
+   Janela flutuante no tema "atividade concluída / quase lá":
+   selo verde, título com brilhos, troféu na ilha (ou placa de madeira),
+   caixa lilás de conquista, faixa amarela de recompensas e métricas. */
 .resultado {
-  width: min(540px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto;
-  padding: 30px 28px 26px; border: 0; border-radius: 24px;
+  --verde-r: #0cad78; --laranja-r: #ff5a00; --laranja-claro-r: #ffeade; --borda-r: #dddddd; --suave-r: #666;
+  width: min(460px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto;
+  padding: 30px 26px 26px; border: 0; border-radius: 24px;
   background: var(--superficie); color: var(--tinta);
   box-shadow: 0 30px 80px rgba(0, 0, 0, .35); text-align: center;
 }
-.resultado[open] { animation: abre .55s cubic-bezier(.2, .8, .2, 1); }
-@keyframes abre { from { transform: translateY(30px) scale(.95); opacity: 0; } to { transform: none; opacity: 1; } }
+.resultado[open] { display: flex; flex-direction: column; align-items: center; animation: abre .5s cubic-bezier(.2, .8, .2, 1); }
+@keyframes abre { from { transform: translateY(14px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
 .resultado::backdrop { background: rgba(12, 12, 18, .5); backdrop-filter: blur(4px); }
-.resultado__estrelas { display: flex; justify-content: center; align-items: flex-end; gap: 10px; }
-.resultado__estrelas svg { width: 50px; height: 50px; fill: currentColor; color: var(--linha); }
-.resultado__estrelas svg:nth-child(2) { width: 66px; height: 66px; margin-bottom: 8px; }
-.resultado__estrelas svg.ganhou { color: var(--ouro); filter: drop-shadow(0 0 12px rgba(255, 194, 26, .55)); animation: estrela-pop .5s cubic-bezier(.3, 1.6, .5, 1) calc(.25s + var(--i) * .2s) both; }
+.resultado [hidden] { display: none !important; }
+
+.resultado__fechar { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; display: grid; place-items: center; border: 0; border-radius: 10px; background: none; color: var(--suave-r); cursor: pointer; }
+.resultado__fechar:hover { background: rgba(0, 0, 0, .06); color: var(--tinta); }
+.resultado__fechar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.resultado { position: fixed; }
+
+.resultado__selo { width: 38px; height: 38px; flex: none; animation: selo-pop .45s cubic-bezier(.3, 1.6, .5, 1) .1s both; }
+.resultado__selo circle { fill: #2fae5f; }
+.resultado__selo path { fill: none; stroke: #fff; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes selo-pop { from { transform: scale(0); } }
+
+.resultado__titulo {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: 8px; font-size: clamp(1.25rem, 6vw, 1.75rem); font-weight: 700; line-height: 1.3;
+}
+.resultado[data-estado="sucesso"] .resultado__titulo { text-transform: uppercase; font-size: clamp(1.1rem, 5.4vw, 1.6rem); }
+.resultado[data-estado="falha"] .resultado__titulo { margin-top: 0; font-size: 2rem; }
+.resultado__sub { margin-top: 6px; color: var(--suave-r); font-size: .875rem; font-weight: 600; }
+
+.resultado__estrelas { display: flex; justify-content: center; align-items: flex-end; gap: 6px; margin-top: 12px; }
+.resultado__estrelas svg { width: 30px; height: 30px; fill: currentColor; color: #e3e4ea; }
+.resultado__estrelas svg:nth-child(2) { width: 40px; height: 40px; margin-bottom: 4px; }
+.resultado__estrelas svg.ganhou { color: var(--ouro); filter: drop-shadow(0 0 8px rgba(255, 194, 26, .55)); animation: estrela-pop .5s cubic-bezier(.3, 1.6, .5, 1) calc(.25s + var(--i) * .2s) both; }
 @keyframes estrela-pop { from { transform: scale(0) rotate(-40deg); } to { transform: none; } }
-.resultado h2 { margin-top: 14px; font-size: 1.55rem; font-weight: 700; }
-.resultado__sub { margin-top: 4px; color: var(--suave); font-size: .9rem; }
-.resultado__recorde { display: inline-block; margin-top: 10px; padding: 5px 12px; border-radius: 99px; background: var(--turquesa); color: var(--turquesa-texto); font-size: .78rem; font-weight: 700; }
-.resultado__numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 20px; }
-.resultado__numeros div { display: flex; flex-direction: column; gap: 2px; padding: 12px 6px; border-radius: 12px; background: var(--pessego-claro); border: 1px solid var(--pessego-borda); }
-.resultado__numeros strong { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.resultado__numeros span { color: var(--suave); font-size: .72rem; }
-.resultado__xp { margin-top: 18px; color: var(--laranja); font: 400 1.25rem/1.2 var(--fonte-pixel); }
-.resultado__detalhe { margin-top: 6px; color: var(--suave); font-size: .76rem; }
-.resultado__premios { margin-top: 16px; }
-.resultado__rotulo { color: var(--suave); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.resultado__lista { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin-top: 8px; }
-.resultado__premio { display: flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 700; }
-.resultado__premio .medalha { stroke: none; }
-.resultado__vazio { color: var(--suave); font-size: .8rem; }
-.resultado__treinar { margin-top: 14px; font-size: .85rem; }
-.resultado__treinar > span:first-child { color: var(--suave); }
-.chip-tecla { display: inline-block; margin: 2px 3px; padding: 2px 8px; border-radius: 6px; background: var(--erro-fundo); color: var(--erro); font-weight: 700; font-size: .8rem; }
-.resultado__acoes { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 22px; }
+
+.resultado__ilustracao { width: min(232px, 80%); height: auto; margin-top: 6px; image-rendering: auto; }
+.resultado__ilustracao--trofeu { width: 164px; animation: flutuar 3.5s ease-in-out infinite; }
+@keyframes flutuar { 50% { transform: translateY(-6px); } }
+.resultado__recorde { margin-top: 8px; padding: 5px 12px; border-radius: 99px; background: var(--turquesa); color: var(--turquesa-texto); font-size: .78rem; font-weight: 700; }
+
+/* objetivo × resultado (quase lá) */
+.resultado__objetivo {
+  width: 100%; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 16px;
+  margin-top: 10px; padding: 18px 22px; border-radius: 14px; background: var(--laranja-claro-r); text-align: left;
+}
+.objetivo__titulo { font-size: .875rem; font-weight: 600; }
+.objetivo__texto { color: var(--suave-r); font-size: .75rem; font-weight: 600; }
+.objetivo__progresso { min-width: 130px; text-align: center; }
+.objetivo__falta { grid-column: 1 / -1; color: #a34700; font-size: .72rem; font-weight: 600; }
+.barra-r { height: 6px; margin-top: 10px; overflow: hidden; border-radius: 99px; background: #fff; }
+.barra-r__preenchimento { width: 0; height: 100%; border-radius: inherit; background: var(--laranja-r); transition: width .9s cubic-bezier(.2, .8, .2, 1) .2s; }
+
+/* nova conquista (caixa lilás) */
+.resultado__conquista {
+  width: 100%; display: grid; grid-template-columns: auto 1fr 1.3fr; align-items: center; gap: 12px;
+  margin-top: 10px; padding: 8px 20px; border-radius: 12px; background: #e8defd; text-align: left;
+  animation: selo-pop .4s cubic-bezier(.3, 1.6, .5, 1) .5s both;
+}
+.resultado__conquista img { image-rendering: pixelated; }
+.conquista__selo { color: #7b3ff2; font-size: .75rem; font-weight: 700; }
+.conquista__nome { font-size: .78rem; font-weight: 700; }
+.conquista__descricao { color: var(--suave-r); font-size: .66rem; font-weight: 600; }
+
+/* recompensas (faixa amarela) */
+.resultado__premios {
+  width: 100%; display: grid; grid-template-columns: 1fr 1fr; margin: 10px 0 0; padding: 0;
+  border: 1px solid #f3dfab; border-radius: 12px; background: #fff1cc; list-style: none;
+}
+.premios__item { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 8px; font-family: "Nunito", "Poppins", sans-serif; font-size: 1.125rem; font-weight: 800; text-transform: uppercase; }
+.premios__item + .premios__item { border-left: 1px solid #f3dfab; }
+.premios__item--xp { color: #f5761a; }
+.premios__item--combo { color: #16929f; }
+.resultado__detalhe { margin-top: 6px; color: var(--suave-r); font-size: .68rem; }
+
+/* métricas */
+.resultado__metricas { width: min(100%, 300px); display: grid; grid-template-columns: 1fr 1fr; margin: 10px 0 0; border: 1px solid var(--borda-r); border-radius: 14px; }
+.metricas__item { padding: 10px 6px; }
+.metricas__item + .metricas__item { border-left: 1px solid var(--borda-r); }
+.resultado__metricas dt { font-family: "Nunito", "Poppins", sans-serif; font-size: .95rem; font-weight: 800; }
+.resultado__metricas dd { margin: 0; }
+.metricas__valor { font-size: 1.4rem; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.metricas__valor--precisao, .nota--precisao { color: var(--verde-r); }
+.metricas__valor--velocidade, .nota--velocidade { color: var(--laranja-r); }
+.nota { font-size: .66rem; font-weight: 700; }
+
+.resultado__treinar { margin-top: 10px; font-size: .8rem; }
+.resultado__treinar > span:first-child { color: var(--suave-r); }
+.chip-tecla { display: inline-block; margin: 2px 3px; padding: 2px 8px; border-radius: 6px; background: var(--erro-fundo); color: var(--erro); font-weight: 700; font-size: .78rem; }
+
+/* botões */
+.resultado__acoes { width: min(100%, 340px); display: flex; justify-content: center; gap: 12px; margin-top: 22px; }
+.resultado__acoes > * { flex: 1; }
+.botao-r {
+  min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 8px 14px; border: 1px solid transparent; border-radius: 12px;
+  font: 600 .8rem/1.2 "Poppins", system-ui, sans-serif; text-decoration: none; cursor: pointer;
+  box-shadow: 0 2px 4px rgb(0 0 0 / .18); transition: transform .15s, box-shadow .15s, background-color .15s;
+}
+.botao-r:hover { transform: translateY(-2px); box-shadow: 0 6px 12px rgb(0 0 0 / .16); }
+.botao-r:active { transform: translateY(0); box-shadow: 0 1px 2px rgb(0 0 0 / .2); }
+.botao-r:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.botao-r--secundario { background: #fff; border-color: #c4c4c4; color: #111; }
+.botao-r--secundario:hover { background: #f7f7f7; }
+.botao-r--primario { background: var(--laranja-r); color: #fff; box-shadow: 0 4px 8px rgb(255 90 0 / .3); }
+.botao-r--primario:hover { background: #e65000; }
+.botao-r svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 420px) {
+  .resultado { padding: 26px 18px 20px; }
+  .resultado__objetivo { grid-template-columns: 1fr; text-align: center; }
+  .resultado__conquista { grid-template-columns: auto 1fr; gap: 2px 12px; padding: 10px 16px; }
+  .resultado__conquista img { grid-row: span 2; }
+  .resultado__acoes { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .resultado *, .resultado { animation: none !important; transition: none !important; }
+}
 
 /* ---------- 12. Telas menores ---------- */
 @media (max-width: 1200px) {
@@ -484,16 +572,8 @@
   .painel__rodape { flex-wrap: wrap; }
   .sessao { order: -1; flex-basis: 100%; }
   .btn-laranja { padding-inline: 22px; }
-  .resultado__numeros { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* resultado da missão na janela final */
-.resultado__missao { display: flex; flex-direction: column; gap: 4px; margin-top: 14px; padding: 12px 14px; border-radius: 12px; font-size: .82rem; text-align: left; }
-.resultado__missao[data-tipo="ok"] { background: #e3f7ee; color: #127a55; }
-.resultado__missao[data-tipo="faltou"] { background: #fff1e6; color: #a34700; }
-.resultado__missao span { color: inherit; opacity: .9; }
-.resultado__missao[hidden], #r-proxima[hidden] { display: none; }
-.resultado__acoes { flex-wrap: wrap; }
 
 
 /* =========================================================

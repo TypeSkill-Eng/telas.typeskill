@@ -768,82 +768,144 @@ function terminar() {
   atualizarSessao();
   atualizarCartoes();
 
-  // janela de resultado
+  mostrarResultado({ ppm, precisao, tempo, estrelas, bonus, ganho, novoRecorde });
+}
+
+// ---------- janela de resultado (sucesso ou "quase lá") ----------
+const NOTAS_PRECISAO = [[90, 'Excelente!'], [75, 'Bom!'], [0, 'Continue praticando']];
+const NOTAS_PPM = [[40, 'Excelente!'], [20, 'Bom!'], [0, 'Continue praticando']];
+const notaDe = (valor, faixas) => faixas.find(([minimo]) => valor >= minimo)[1];
+// meta da sessão livre: a 2ª estrela (92% de precisão e 20 PPM)
+const META_LIVRE = { ppm: 20, precisao: 92 };
+
+function mostrarResultado({ ppm, precisao, tempo, estrelas, bonus, ganho, novoRecorde }) {
+  // 1) missão: salva o resultado e vê se passou · sessão livre: passou com 2 estrelas
+  let resMissao = null, seguinte = null;
+  if (missao && estado.acertos > 0) { resMissao = Curso.registrar(missao.id, ppm, precisao, tempo); seguinte = Curso.proxima(missao.id); }
+  const meta = missao ? { ppm: missao.ppm, precisao: missao.precisao } : META_LIVRE;
+  const sucesso = missao ? !!(resMissao && resMissao.concluiu) : estrelas >= 2;
+  const faltou = [];
+  if (ppm < meta.ppm) faltou.push(`${meta.ppm} PPM (você fez ${ppm})`);
+  if (precisao < meta.precisao) faltou.push(`${meta.precisao}% de precisão (você fez ${precisao}%)`);
+
+  // na missão, as estrelas são as mesmas dos mundos:
+  // ★ passou   ★★ +20% da meta de PPM   ★★★ e 98% de precisão
+  if (missao) {
+    estrelas = 0;
+    if (sucesso) {
+      estrelas = 1;
+      if (ppm >= meta.ppm * 1.2) estrelas++;
+      if (estrelas === 2 && precisao >= Math.max(98, meta.precisao)) estrelas++;
+    }
+  }
+
+  const janela = $('resultado');
+  janela.dataset.estado = sucesso ? 'sucesso' : 'falha';
+
+  // 2) topo: selo, título, frase e ilustração
+  $('r-selo').toggleAttribute('hidden', !sucesso);   // (é SVG: usa o atributo)
+  janela.querySelectorAll('.resultado__brilho').forEach((el) => { el.hidden = !sucesso; });
+  let titulo, sub, imagem, alt;
+  if (sucesso && missao) {
+    titulo = 'Atividade concluída!';
+    sub = resMissao.agoraConcluiu
+      ? (seguinte ? `Você completou a missão ${missao.id}. Desbloqueou: ${seguinte.id} ${seguinte.nome}!` : 'Você terminou o curso inteiro! 🏆')
+      : `Você completou a missão ${missao.id} de novo.`;
+    if (estrelas < 3) sub += ` Para ${estrelas === 1 ? 'a 2ª estrela' : 'a 3ª estrela'}: ${Math.ceil(meta.ppm * 1.2)} PPM${estrelas === 2 ? ` e ${Math.max(98, meta.precisao)}% de precisão` : ''}.`;
+    imagem = 'trofeu.png'; alt = 'Troféu dourado sobre uma ilha flutuante';
+  } else if (sucesso) {
+    titulo = 'Sessão concluída!';
+    sub = estrelas === 3 ? 'Perfeito! Rápido e preciso.' : 'Muito bom! Com 97% de precisão e 40 PPM vem a 3ª estrela.';
+    imagem = 'placa-sucesso.png'; alt = 'Placa de madeira com um sinal de confirmação verde';
+  } else {
+    titulo = 'Quase lá!';
+    sub = estado.acertos === 0 ? 'Nenhuma tecla certa desta vez. Que tal tentar de novo?' : 'Cada tentativa te deixa melhor';
+    imagem = 'placa-erro.png'; alt = 'Placa de madeira com um X vermelho';
+  }
+  $('r-titulo-texto').textContent = titulo;
+  $('r-sub').textContent = sub;
+  const ilustracao = $('r-ilustracao');
+  ilustracao.src = `../public/img/${imagem}`;
+  ilustracao.alt = alt;
+  ilustracao.width = imagem === 'trofeu.png' ? 150 : 232;
+  ilustracao.height = imagem === 'trofeu.png' ? 146 : 114;
+  ilustracao.className = 'resultado__ilustracao' + (imagem === 'trofeu.png' ? ' resultado__ilustracao--trofeu' : '');
+
   const caixa = $('r-estrelas');
   caixa.innerHTML = '';
   for (let i = 0; i < 3; i++) {
     caixa.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 11 11" class="${i < estrelas ? 'ganhou' : ''}" style="--i:${i}" aria-hidden="true"><use href="#estrela"/></svg>`);
   }
+  caixa.setAttribute('role', 'img');
   caixa.setAttribute('aria-label', `${estrelas} de 3 estrelas`);
-  const frases = [
-    'Nenhuma tecla certa desta vez. Que tal tentar de novo?',
-    'Sessão concluída! Mire em 92% de precisão e 20 PPM para a 2ª estrela.',
-    'Muito bom! Com 97% de precisão e 40 PPM vem a 3ª estrela.',
-    'Perfeito! Rápido e preciso.'
-  ];
-  $('r-sub').textContent = frases[estrelas];
   $('r-recorde').hidden = !novoRecorde;
-  $('r-ppm').textContent = ppm;
-  $('r-precisao').textContent = `${precisao}%`;
-  $('r-erros').textContent = estado.erros;
-  $('r-combo').textContent = estado.maiorCombo;
+
+  // 3) quase lá: objetivo × resultado (a barra enche até a meta de PPM)
+  $('r-objetivo').hidden = sucesso;
+  if (!sucesso) {
+    $('r-meta-texto').textContent = `Digite ${meta.ppm} palavras por minuto com ${meta.precisao}% de precisão`;
+    $('r-meta-feito').textContent = `${ppm} ${ppm === 1 ? 'palavra' : 'palavras'} · ${precisao}%`;
+    const pct = Math.round(Math.min(1, ppm / meta.ppm) * 50 + Math.min(1, precisao / meta.precisao) * 50);
+    const barra = $('r-meta-barra');
+    barra.setAttribute('aria-valuenow', pct);
+    barra.setAttribute('aria-valuetext', `${pct}% do objetivo`);
+    $('r-meta-preenchimento').style.width = '0%';
+    requestAnimationFrame(() => requestAnimationFrame(() => { $('r-meta-preenchimento').style.width = `${pct}%`; }));
+    $('r-falta').textContent = faltou.length ? `Faltou: ${faltou.join(' e ')}.` : '';
+    $('r-falta').hidden = !faltou.length;
+  }
+
+  // 4) conquista nova: medalha ganha agora (medalhas.js) ou o maior prêmio de combo da sessão
+  const novas = window.Medalhas ? Medalhas.avaliarEAvisar().novas : [];
+  const combos = PREMIOS.filter((p) => estado.premios[p.id]);
+  const conquistas = novas.map((m) => ({ nome: m.nome, desc: m.desc }))
+    .concat(combos.reverse().map((p) => ({ nome: p.nome + (estado.premios[p.id] > 1 ? ` ×${estado.premios[p.id]}` : ''), desc: `${p.combo} acertos seguidos` })));
+  $('r-conquista').hidden = !conquistas.length;
+  if (conquistas.length) {
+    $('r-conquista-nome').textContent = conquistas[0].nome;
+    $('r-conquista-desc').textContent = conquistas[0].desc + (conquistas.length > 1 ? ` · +${conquistas.length - 1} ${conquistas.length === 2 ? 'outra' : 'outras'}` : '');
+  }
+
+  // 5) recompensas e métricas
   const desafio = estado.xpDesafio || 0;
   $('r-xp').textContent = ganho + desafio;
-  $('r-xp-detalhe').textContent = `Palavras: +${estado.xpPalavras} · Textos: +${estado.xpTextos} · Prêmios: +${estado.xpPremios} · Estrelas: +${bonus}` + (desafio ? ` · Desafio diário: +${desafio} 🔥` : '');
-
-  const premiosEl = $('r-premios');
-  premiosEl.innerHTML = '';
-  const ganhos = PREMIOS.filter((p) => estado.premios[p.id]);
-  if (!ganhos.length) {
-    premiosEl.innerHTML = `<p class="resultado__vazio">Nenhum prêmio desta vez. Faça ${PREMIOS[0].combo} acertos seguidos para ganhar o primeiro!</p>`;
-  }
-  for (const p of ganhos) {
-    const n = estado.premios[p.id];
-    premiosEl.insertAdjacentHTML('beforeend', `<div class="resultado__premio">${medalhaSvg(p.nivel)}<span>${p.nome}${n > 1 ? ` ×${n}` : ''}</span></div>`);
-  }
+  $('r-combo').textContent = estado.maiorCombo;
+  $('r-xp-detalhe').textContent = `Palavras +${estado.xpPalavras} · Textos +${estado.xpTextos} · Prêmios +${estado.xpPremios} · Estrelas +${bonus}` +
+    (desafio ? ` · Desafio diário +${desafio} 🔥` : '') + ` · ${estado.erros} ${estado.erros === 1 ? 'erro' : 'erros'}`;
+  $('r-precisao').textContent = `${precisao}%`;
+  $('r-precisao-nota').textContent = notaDe(precisao, NOTAS_PRECISAO);
+  $('r-ppm').textContent = `${ppm} PPM`;
+  $('r-ppm-nota').textContent = notaDe(ppm, NOTAS_PPM);
 
   const piores = Object.entries(estado.errosPorLetra).sort((a, b) => b[1] - a[1]).slice(0, 3);
   const teclasEl = $('r-teclas');
-  teclasEl.textContent = piores.length ? '' : 'nenhuma, mandou bem!';
+  teclasEl.textContent = '';
+  $('r-treinar').hidden = !piores.length;
   for (const [letra, vezes] of piores) {
     const chip = document.createElement('span');
     chip.className = 'chip-tecla';
     chip.textContent = `${letra === ' ' ? 'espaço' : letra} ×${vezes}`;
     teclasEl.append(chip);
   }
-  mostrarResultadoMissao(ppm, precisao, tempo);
-  $('resultado').showModal();
-  if (window.Medalhas) Medalhas.avaliarEAvisar();   // ganhou conquista? aparece o aviso
-}
 
-// parte da janela de resultado que fala da missão
-function mostrarResultadoMissao(ppm, precisao, tempo) {
-  const caixa = $('r-missao'), proxima = $('r-proxima'), sair = $('r-sair');
-  caixa.hidden = !missao;
-  proxima.hidden = true;
+  // 6) botões
+  const sair = $('r-sair'), nova = $('r-nova'), proxima = $('r-proxima');
   sair.href = missao ? 'missoes.html' : 'inicio.html';
-  sair.textContent = missao ? 'Missões' : 'Sair';
-  $('r-nova').textContent = missao ? 'Tentar de novo' : 'Nova sessão';
-  if (!missao) return;
-  if (estado.acertos === 0) {
-    caixa.dataset.tipo = 'faltou';
-    caixa.innerHTML = `<strong>Missão ${missao.id} · ${missao.nome}</strong><span>Nenhuma tecla certa. Meta: ${missao.ppm} PPM e ${missao.precisao}% de precisão.</span>`;
-    return;
-  }
-  const r = Curso.registrar(missao.id, ppm, precisao, tempo);
-  const seguinte = Curso.proxima(missao.id);
-  if (r.concluiu) {
-    caixa.dataset.tipo = 'ok';
-    caixa.innerHTML = `<strong>✅ Missão ${missao.id} concluída!</strong><span>${r.agoraConcluiu && seguinte ? `Desbloqueou: ${seguinte.id} ${seguinte.nome}` : (seguinte ? 'Você já tinha concluído esta lição.' : '🏆 Você terminou o curso inteiro!')}</span>`;
-    if (seguinte) {
-      proxima.hidden = false;
-      proxima.href = `praticar.html?missao=${seguinte.id}`;
-      proxima.textContent = `Próxima: ${seguinte.id} ${seguinte.nome}`;
-    }
+  $('r-sair-texto').textContent = missao ? 'Missões' : 'Voltar ao início';
+  if (sucesso) {
+    nova.hidden = !!missao;                    // sessão livre: "Continuar" = outra sessão
+    nova.textContent = 'Continuar';
+    proxima.hidden = !missao;                  // missão: "Continuar" = próxima lição
+    proxima.href = seguinte ? `praticar.html?missao=${seguinte.id}` : 'missoes.html';
+    proxima.textContent = seguinte ? `Continuar: ${seguinte.id}` : 'Continuar';
   } else {
-    caixa.dataset.tipo = 'faltou';
-    caixa.innerHTML = `<strong>Missão ${missao.id} · ${missao.nome}: quase lá!</strong><span>Faltou: ${r.faltou.join(' e ')}.</span>`;
+    nova.hidden = false;
+    nova.textContent = 'Tentar novamente';
+    proxima.hidden = true;
   }
+
+  janela.showModal();
+  setTimeout(() => (sucesso && missao ? $('r-proxima') : $('r-nova')).focus(), 50);   // foco no botão principal
 }
 
 
@@ -1472,6 +1534,7 @@ $('pausar').addEventListener('click', alternarPausa);
 $('af-pausar').addEventListener('click', () => { alternarPausa(); entrada.focus(); });
 $('af-reiniciar').addEventListener('click', () => { iniciarSessao(); entrada.focus(); });
 $('r-nova').addEventListener('click', () => { $('resultado').close(); iniciarSessao(); });
+$('r-fechar').addEventListener('click', () => $('resultado').close());
 $('resultado').addEventListener('close', () => { if (estado.terminou) iniciarSessao(); });
 
 // links do menu que ainda não têm página

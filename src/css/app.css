@@ -1,0 +1,308 @@
+/* =========================================================
+   TypeSkill — app.css
+   Menu lateral e layout das telas de dentro do app
+   (Início, Missões, Praticar). É o MESMO arquivo nas três telas,
+   então o menu tem sempre o mesmo tamanho e o mesmo fundo.
+   Carregue por ÚLTIMO, depois do CSS da tela.
+   ========================================================= */
+
+:root {
+  --menu-largura: 264px;          /* largura do menu em todas as telas */
+  --app-fundo: #f4f5f9;
+  --app-cartao: #ffffff;
+  --app-borda: #e8e9ef;
+  --app-laranja: #ff5a00;
+  --app-laranja-suave: #ffe3d1;
+  --app-texto: #16161d;
+  --app-suave: #5d5d6b;
+  --app-trilho: #d9d9de;
+}
+
+body.app-body {
+  margin: 0;
+  background: var(--app-fundo);
+  color: var(--app-texto);
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---------- Grade: menu | conteúdo ---------- */
+.app {
+  display: grid;
+  grid-template-columns: var(--menu-largura) minmax(0, 1fr);
+  align-items: start;
+  gap: 14px;
+  min-height: 100vh;
+  padding: 12px 16px 12px 12px;
+  box-sizing: border-box;
+}
+
+/* ---------- Menu lateral ---------- */
+.sidebar {
+  position: sticky; top: 12px;
+  display: flex; flex-direction: column; gap: 28px;
+  box-sizing: border-box;
+  height: calc(100vh - 24px);
+  padding: 22px 16px 16px;
+  overflow-y: auto;
+  background: var(--app-cartao);
+  border: 1px solid var(--app-borda);
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(30, 24, 60, .05);
+}
+
+.sidebar__logo {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  color: var(--app-texto); text-decoration: none;
+  font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; line-height: 1;
+}
+.sidebar__logo img { width: 44px; height: auto; flex: none; }
+.sidebar__logo b { color: var(--app-laranja); }
+
+.sidebar__nav { display: flex; flex-direction: column; gap: 6px; }
+.sidebar__item {
+  display: flex; align-items: center; gap: 12px;
+  height: 48px; padding-inline: 18px; border-radius: 12px;
+  color: var(--app-suave); text-decoration: none;
+  font-size: .98rem; font-weight: 500;
+  transition: background-color .15s, color .15s;
+}
+.sidebar__item:hover { background: #f6f6fa; color: var(--app-texto); }
+.sidebar__item.is-active { background: var(--app-laranja-suave); color: var(--app-laranja); font-weight: 600; }
+.sidebar__item[aria-disabled="true"] { cursor: default; opacity: .7; }
+.sidebar__item[aria-disabled="true"]:hover { background: none; color: var(--app-suave); }
+.sidebar svg {
+  width: 22px; height: 22px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* Meta diária no pé do menu */
+.sidebar__meta {
+  margin-top: auto;
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 16px; border-radius: 12px;
+  border: 1px solid var(--app-borda);
+}
+.sidebar__meta-titulo { margin: 0; font-size: .9rem; font-weight: 600; }
+.sidebar__meta-valor { margin: 0; font-size: .8rem; font-weight: 600; }
+.sidebar__meta-barra { display: block; height: 9px; border-radius: 99px; background: var(--app-trilho); overflow: hidden; }
+.sidebar__meta-barra span { display: block; height: 100%; width: 0; background: var(--app-laranja); border-radius: inherit; transition: width .4s; }
+.sidebar__meta-frase { margin: 0; color: var(--app-suave); font-size: .78rem; }
+
+.sidebar__sair {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 18px; border-radius: 10px;
+  color: var(--app-suave); text-decoration: none; font-size: .88rem; font-weight: 500;
+}
+.sidebar__sair:hover { color: var(--app-laranja); }
+
+/* ---------- Telas menores: o menu vira uma faixa em cima ---------- */
+@media (max-width: 900px) {
+  .app { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px; }
+  .sidebar__logo { justify-content: flex-start; font-size: 1.3rem; }
+  .sidebar__nav { flex-direction: row; flex: 1 1 100%; overflow-x: auto; }
+  .sidebar__item { height: 42px; padding-inline: 12px; white-space: nowrap; font-size: .88rem; }
+  .sidebar__meta, .sidebar__sair { display: none; }
+}
+
+
+/* ---------- Avatar (emoji com cor ou foto) ---------- */
+.avatar {
+  display: inline-grid; place-items: center; flex: none;
+  width: 62px; height: 62px; border-radius: 50%; overflow: hidden;
+  background: var(--app-laranja); font-size: 30px; line-height: 1;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 4px var(--app-borda);
+}
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Medalha (usada em Início, Conquistas e avisos) ---------- */
+span.medalha {
+  --m1: #f3c79c; --m2: #b8743d;
+  position: relative; display: inline-grid; place-items: center; flex: none;
+  width: 58px; height: 58px; border-radius: 50%;
+  font-size: 26px; line-height: 1;
+  background: radial-gradient(circle at 35% 30%, #fff8 0 18%, transparent 19%), linear-gradient(145deg, var(--m1), var(--m2));
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .14), 0 4px 10px rgba(30, 24, 60, .14);
+}
+span.medalha::after { content: ""; position: absolute; inset: 5px; border-radius: 50%; border: 2px dashed rgba(255, 255, 255, .55); }
+span.medalha--prata    { --m1: #f2f4f8; --m2: #9aa3b5; }
+span.medalha--ouro     { --m1: #ffe58a; --m2: #e0a100; }
+span.medalha--diamante { --m1: #c8f3ff; --m2: #5aa9e6; }
+span.medalha--bloqueada { filter: grayscale(1); opacity: .45; }
+span.medalha--p { width: 42px; height: 42px; font-size: 19px; }
+
+/* aviso de conquista nova */
+.toast-medalha {
+  position: fixed; right: 20px; bottom: 20px; z-index: 50;
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 18px 12px 12px; border-radius: 14px;
+  background: #16161d; color: #fff; box-shadow: 0 14px 30px rgba(0, 0, 0, .25);
+  font-family: "Poppins", system-ui, sans-serif;
+  animation: toast-entra .45s cubic-bezier(.2, 1.4, .4, 1);
+}
+.toast-medalha small { display: block; color: #ffb27d; font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.toast-medalha b { font-size: .95rem; }
+.toast-medalha.sai { opacity: 0; transform: translateY(10px); transition: .5s; }
+@keyframes toast-entra { from { opacity: 0; transform: translateY(30px) scale(.9); } }
+
+/* Configurações → "Reduzir animações" */
+.sem-animacoes *, .sem-animacoes *::before, .sem-animacoes *::after {
+  animation-duration: .001s !important; animation-iteration-count: 1 !important; transition-duration: .001s !important;
+}
+
+
+/* ---------- Pixel art (personagens, medalhas e mundos) ---------- */
+.pixel { display: block; width: 100%; height: 100%; image-rendering: pixelated; }
+
+/* avatar: moldura quadrada arredondada com contorno escuro, como nos jogos */
+.avatar { border-radius: 22%; box-shadow: none; border: 3px solid #1d1b26; background: #ff6a00; }
+.avatar .personagem { width: 100%; height: 100%; }
+.avatar img { image-rendering: pixelated; }
+
+/* medalha em pixel art (o desenho fica dentro do <span>) */
+span.medalha { background: none !important; box-shadow: none !important; border-radius: 0; width: 56px; height: 60px; }
+span.medalha::after { display: none; }
+span.medalha .medalha-pixel { width: 100%; height: 100%; filter: drop-shadow(0 3px 0 rgba(29, 27, 38, .18)); }
+span.medalha--p { width: 38px; height: 41px; }
+span.medalha--g { width: 76px; height: 81px; }
+span.medalha--bloqueada { filter: grayscale(1); opacity: .4; }
+
+/* ---------- Mundo: mapa de ilhas flutuantes (mundos.js) ---------- */
+.mundo {
+  --ceu1: #9fd8ff; --ceu2: #e4f5ff; --longe: #9ed49a; --perto: #6cbf6f; --mar: #ffffff; --nuvem: #ffffff;
+  --sol: #ffd84a; --trilha: #fff; --etiqueta: rgba(255, 255, 255, .92); --texto: #1d1b26;
+  position: relative; border-radius: 16px; overflow: hidden;
+  background: linear-gradient(var(--ceu1), var(--ceu2) 75%);
+  border: 3px solid #1d1b26; box-shadow: 0 5px 0 rgba(29, 27, 38, .18);
+}
+.mundo--deserto { --ceu1: #ffc98a; --ceu2: #fff1d6; --longe: #f1c27a; --perto: #e3a857; --sol: #fff3a6; }
+.mundo--neve { --ceu1: #b9d3f2; --ceu2: #eef5fc; --longe: #8ea3c2; --perto: #dfe8f4; --sol: #fff6c2; }
+.mundo--vulcao { --ceu1: #3a2140; --ceu2: #8a3b3b; --longe: #2b1f33; --perto: #3b2b40; --mar: #6b5560; --nuvem: #a68a98; --sol: #ffb27d; --etiqueta: rgba(29, 27, 38, .78); --texto: #fff; }
+.mundo__rolagem { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+.mundo__svg { display: block; max-width: none; height: auto; margin: 0 auto; overflow: visible; font-family: "Poppins", system-ui, sans-serif; }
+
+/* placar do mundo (em cima, à direita) */
+.mundo__hud { position: absolute; top: 10px; right: 12px; left: 12px; z-index: 2; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; pointer-events: none; }
+.mundo__chip { padding: 5px 11px; border: 2px solid #1d1b26; border-radius: 10px; background: #fff; color: #1d1b26; font-size: .78rem; font-weight: 800; box-shadow: 0 3px 0 #1d1b26; }
+.mundo__chip--nome { margin-right: auto; background: #1d1b26; color: #fff; }
+.mundo__chip--ok { background: #ffc928; }
+
+/* cenário */
+.mundo__sol { fill: var(--sol); }
+.mundo__sol-brilho { fill: #fff; opacity: .7; }
+.mundo__longe { fill: var(--longe); }
+.mundo__perto { fill: var(--perto); }
+.mundo__piramide { fill: #e9b264; }
+.mundo__neve-topo { fill: #fff; }
+.mundo__mar { fill: var(--mar); opacity: .95; }
+.mundo__nuvem { color: var(--nuvem); opacity: .9; animation: mundo-nuvem 70s linear infinite; }
+.mundo__passaros { color: #1d1b26; opacity: .55; animation: mundo-passaros 9s ease-in-out infinite; }
+.mundo__floco { fill: #fff; animation: mundo-floco 6s linear infinite; }
+.mundo__brasa { fill: #ffb020; animation: mundo-brasa 5s linear infinite; }
+.mundo__lava-topo { fill: #ff6a00; }
+.mundo__fumaca { fill: #6d5a68; opacity: .7; transform-box: fill-box; animation: mundo-fumaca 3.9s ease-out infinite; }
+@keyframes mundo-nuvem { from { transform: translateX(-60px); } to { transform: translateX(160px); } }
+@keyframes mundo-passaros { 50% { transform: translate(14px, -3px); } }
+@keyframes mundo-floco { from { transform: translateY(-10px); } to { transform: translate(6px, 60px); } }
+@keyframes mundo-brasa { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translate(4px, -50px); opacity: 0; } }
+@keyframes mundo-fumaca { 0% { transform: translateY(0) scale(.6); opacity: .8; } 100% { transform: translate(6px, -22px) scale(1.8); opacity: 0; } }
+
+/* trilha */
+.mundo__trilha-fundo { fill: none; stroke: rgba(29, 27, 38, .25); stroke-width: 3.2; stroke-linecap: round; }
+.mundo__caminho { fill: none; stroke: var(--trilha); stroke-width: 1.6; stroke-dasharray: 2.2 2; stroke-linecap: round; }
+.mundo__caminho--feito { stroke: #ffc928; stroke-dasharray: none; }
+
+/* ilhas */
+.mundo__ilha { cursor: default; }
+.mundo a { cursor: pointer; }
+.mundo a:focus-visible { outline: none; }
+.mundo__flutua { transform-box: fill-box; animation: ilha-flutua 3.2s ease-in-out infinite; }
+.mundo__ilha--bloqueada .mundo__flutua { animation: none; }
+.mundo a:hover .mundo__flutua, .mundo a:focus-visible .mundo__flutua { animation: none; transform: translateY(-2.5px); transition: transform .15s; }
+.mundo a:focus-visible .mundo__num { text-decoration: underline; }
+@keyframes ilha-flutua { 50% { transform: translateY(-1.4px); } }
+.mundo__aura { fill: #ffc928; opacity: .45; transform-box: fill-box; transform-origin: center; animation: mundo-aura 1.6s ease-in-out infinite; }
+@keyframes mundo-aura { 50% { opacity: .15; transform: scale(1.25); } }
+.mundo__heroi { animation: mundo-pulo .9s ease-in-out infinite; transform-box: fill-box; }
+@keyframes mundo-pulo { 50% { transform: translateY(-1.6px); } }
+.mundo__jogar { animation: mundo-pulo 1.2s ease-in-out infinite; }
+.mundo__brilhos { fill: #fff6b0; animation: mundo-pisca 1.1s steps(2) infinite; }
+@keyframes mundo-pisca { 50% { opacity: .2; } }
+.mundo--completo .mundo__ilha--bau .mundo__flutua { filter: drop-shadow(0 0 3px rgba(255, 201, 40, .9)); }
+
+/* plaquinhas, cadeado e etiquetas */
+.mundo__placa circle { stroke: #1d1b26; stroke-width: .8; }
+.mundo__placa--bloqueada circle { fill: #5d5d6b; }
+.mundo__cadeado { fill: #fff; }
+.mundo__cadeado-arco { fill: none; stroke: #fff; stroke-width: .8; }
+.mundo__etiqueta rect { fill: #fff; stroke: #1d1b26; stroke-width: .7; }
+.mundo__etiqueta text { fill: #1d1b26; font-size: 3.4px; font-weight: 800; text-anchor: middle; dominant-baseline: central; letter-spacing: .1px; }
+.mundo__etiqueta--jogar rect { fill: #ff5a00; }
+.mundo__etiqueta--jogar text { fill: #fff; }
+.mundo__num, .mundo__nome-licao { text-anchor: middle; paint-order: stroke; stroke: var(--etiqueta); stroke-linejoin: round; fill: var(--texto); }
+.mundo__num { font-size: 4.2px; font-weight: 800; stroke-width: 1.6px; }
+.mundo__nome-licao { font-size: 3.1px; font-weight: 600; stroke-width: 1.4px; }
+.mundo__ilha--bloqueada .mundo__num, .mundo__ilha--bloqueada .mundo__nome-licao { opacity: .7; }
+.mundo__ilha--feita .mundo__num { fill: #1f8a4c; }
+.mundo--vulcao .mundo__ilha--feita .mundo__num { fill: #7dffa8; }
+.mundo__ilha--atual .mundo__num { fill: #ff5a00; }
+
+/* botão de modo noturno no menu (fica acima do Sair) */
+.sidebar__tema {
+  display: flex; align-items: center; gap: 10px; margin-top: -18px;
+  padding: 10px 18px; border: 0; border-radius: 10px; background: none;
+  color: var(--app-suave); font: 500 .88rem/1 inherit; font-family: inherit; cursor: pointer; text-align: left;
+}
+.sidebar__tema svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.sidebar__tema:hover { color: var(--app-laranja); background: rgba(255, 90, 0, .06); }
+.sidebar__tema[aria-pressed="true"] svg { fill: currentColor; }
+@media (max-width: 900px) { .sidebar__tema { margin: 0 0 0 auto; padding: 8px 12px; } .sidebar__tema span { display: none; } }
+
+/* quem pediu menos movimento no sistema: o mundo fica parado */
+@media (prefers-reduced-motion: reduce) { .mundo * { animation: none !important; } }
+
+/* celular: o placar do mundo fica em cima do mapa (não cobre as ilhas) e o mapa rola para o lado */
+@media (max-width: 700px) {
+  .mundo__hud { position: static; justify-content: flex-start; padding: 10px 10px 0; gap: 6px; }
+  .mundo__chip { font-size: .72rem; padding: 4px 9px; }
+  .mundo__chip--nome { margin-right: 0; width: 100%; text-align: center; }
+}
+
+/* =========================================================
+   NOTEBOOKS E TELAS MENORES
+   ========================================================= */
+/* notebook (1150–1366px de largura): menu um pouco mais estreito */
+@media (max-width: 1366px) and (min-width: 901px) {
+  :root { --menu-largura: 224px; }
+  .sidebar__item { padding-inline: 14px; font-size: .92rem; }
+}
+/* notebook pequeno ou com zoom do Windows em 125%/150% (901–1150px):
+   o menu vira uma coluna só de ícones (o nome aparece ao passar o mouse) */
+@media (max-width: 1150px) and (min-width: 901px) {
+  :root { --menu-largura: 72px; }
+  .app { gap: 12px; padding: 10px 12px 10px 10px; }
+  .sidebar { align-items: center; gap: 18px; padding: 16px 8px; }
+  .sidebar__logo span { font-size: 0; }
+  .sidebar__logo span b { font-size: 1.7rem; }
+  .sidebar__logo img { width: 36px; }
+  .sidebar__nav { align-items: center; }
+  .sidebar__item, .sidebar__sair, .sidebar__tema { justify-content: center; width: 48px; height: 44px; padding: 0; font-size: 0; gap: 0; }
+  .sidebar__tema { margin-top: 0; }
+  .sidebar__tema span { display: none; }
+  .sidebar__meta { display: none; }
+  .sidebar__sair { margin-top: auto; }
+}
+/* tela baixa (notebook de 768px ou menos de altura): menu mais compacto */
+@media (max-height: 820px) and (min-width: 901px) {
+  .sidebar { gap: 16px; padding-block: 16px 12px; }
+  .sidebar__logo { font-size: 1.4rem; }
+  .sidebar__nav { gap: 3px; }
+  .sidebar__item { height: 40px; }
+  .sidebar__meta { gap: 6px; padding: 12px; }
+  .sidebar__meta-frase { display: none; }
+  .sidebar__tema { margin-top: -8px; padding-block: 8px; }
+  .sidebar__sair { padding-block: 6px; }
+}
+@media (max-height: 640px) and (min-width: 901px) {
+  .sidebar__meta { display: none; }
+}

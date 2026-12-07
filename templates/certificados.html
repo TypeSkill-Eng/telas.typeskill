@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="../src/js/tema.js"></script>
+  <title>Certificados | TypeSkill</title>
+  <meta name="description" content="Certificados dos módulos concluídos">
+  <link rel="icon" href="../public/img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../src/css/telas.css">
+  <link rel="stylesheet" href="../src/css/app.css">
+  <link rel="stylesheet" href="../src/css/certificados.css">
+  <link rel="stylesheet" href="../src/css/noturno.css">
+  <script src="../src/js/contas.js"></script>
+  <script>Contas.protegerPagina();</script>
+  <script src="../src/js/progresso.js"></script>
+</head>
+<body class="app-body">
+  <div class="app">
+
+    <!-- ===== MENU LATERAL (o mesmo em todas as telas) ===== -->
+    <aside class="sidebar">
+      <a class="sidebar__logo" href="inicio.html">
+        <img src="../public/img/logo.png" alt="">
+        <span><b>T</b>ypeSkill</span>
+      </a>
+      <nav class="sidebar__nav" aria-label="Menu principal">
+        <a class="sidebar__item" href="inicio.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>Início</a>
+        <a class="sidebar__item" href="missoes.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg>Missões</a>
+        <a class="sidebar__item" href="praticar.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg>Praticar</a>
+        <a class="sidebar__item" href="conquistas.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg>Conquistas</a>
+        <a class="sidebar__item" href="progresso.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg>Progresso</a>
+        <a class="sidebar__item is-active" aria-current="page" href="certificados.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h4"/></svg>Certificados</a>
+        <a class="sidebar__item" href="perfil.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Perfil</a>
+        <a class="sidebar__item" href="configuracoes.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Configurações</a>
+      </nav>
+      <div class="sidebar__meta">
+        <p class="sidebar__meta-titulo">Meta Diária</p>
+        <p class="sidebar__meta-valor">🔥 <span id="meta-min">0</span>/<span id="meta-alvo">20</span> Minutos</p>
+        <span class="sidebar__meta-barra"><span id="meta-barra" style="width: 0%"></span></span>
+        <p class="sidebar__meta-frase" id="meta-frase">Bora começar o dia?</p>
+      </div>
+      <button class="sidebar__tema" type="button" data-alternar-tema aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span data-tema-rotulo>Modo noturno</span></button>
+      <a class="sidebar__sair" href="../index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4H6v16h8"/><path d="M10 12h10m-3-3 3 3-3 3"/></svg>Sair</a>
+    </aside>
+
+    <!-- ===== CONTEÚDO ===== -->
+    <main class="tela">
+      <header class="tela__topo">
+        <div>
+          <h1>Meus Certificados</h1>
+          <p>Um certificado para cada módulo das Missões. Conclua todas as lições do módulo para liberar.</p>
+        </div>
+        <span class="cert-contagem">Liberados: <b id="cert-total">0 de 5</b></span>
+      </header>
+
+      <p class="aviso-t cert-aviso" id="cert-aviso-nome">
+        Os certificados saem com o nome <b id="cert-nome">—</b>. Para usar seu nome completo, preencha em <a href="perfil.html">Perfil</a>.
+      </p>
+
+      <!-- Busca e ordenação -->
+      <section class="filtros cartao-t" aria-label="Buscar certificados">
+        <label class="busca">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <span class="so-leitor">Buscar certificado</span>
+          <input type="search" id="busca" placeholder="Buscar certificado pelo nome do módulo" autocomplete="off">
+        </label>
+        <label class="ordem">
+          <span class="ordem__rotulo">Ordenar por</span>
+          <select id="ordem">
+            <option value="modulo">Ordem dos módulos</option>
+            <option value="recentes">Mais recentes</option>
+            <option value="antigos">Mais antigos</option>
+            <option value="nome">Nome (A–Z)</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- Galeria: certificados liberados + os que ainda faltam (com cadeado) -->
+      <section aria-labelledby="titulo-galeria">
+        <div class="galeria__topo">
+          <h2 id="titulo-galeria">🎓 Certificados por módulo</h2>
+          <p class="galeria__dica">Clique em um certificado liberado para visualizar, baixar ou compartilhar.</p>
+        </div>
+        <ul class="galeria" id="galeria"></ul>
+        <div class="vazio" id="vazio" hidden>
+          <img src="../public/img/medalha.png" alt="" width="54" height="50">
+          <p><strong>Nenhum certificado encontrado.</strong></p>
+          <p>Tente buscar por outro nome ou continue praticando para conquistar o próximo!</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== JANELA DO CERTIFICADO (abre ao clicar em um certificado liberado) ===== -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-titulo">
+    <div class="modal__corpo">
+      <header class="modal__topo">
+        <div>
+          <h2 id="modal-titulo">Certificado</h2>
+          <p id="modal-sub"></p>
+        </div>
+        <button type="button" class="modal__fechar" data-fechar aria-label="Fechar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div class="modal__previa" id="modal-previa"></div>
+      <ul class="modal__dados" id="modal-dados"></ul>
+      <div class="modal__acoes">
+        <button type="button" class="acao acao--claro" id="acao-ver">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.2"/></svg>
+          Visualizar
+        </button>
+        <button type="button" class="acao acao--cheio" id="acao-baixar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5"/><path d="M4 17v3h16v-3"/></svg>
+          Baixar PDF
+        </button>
+        <button type="button" class="acao acao--claro" id="acao-compartilhar" aria-expanded="false" aria-controls="painel-compartilhar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg>
+          Compartilhar
+        </button>
+      </div>
+      <div class="compartilhar" id="painel-compartilhar" hidden>
+        <p class="compartilhar__titulo">Compartilhar certificado</p>
+        <div class="compartilhar__botoes">
+          <button type="button" data-canal="copiar">🔗 Copiar texto</button>
+          <button type="button" data-canal="whatsapp">💬 WhatsApp</button>
+          <button type="button" data-canal="linkedin">💼 LinkedIn</button>
+          <button type="button" data-canal="email">✉️ E-mail</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===== VISUALIZAÇÃO EM TELA CHEIA ===== -->
+  <dialog class="modal modal--cheio" id="visualizador" aria-label="Visualização do certificado">
+    <button type="button" class="modal__fechar modal__fechar--solto" data-fechar aria-label="Fechar visualização">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <div class="visualizador__previa" id="visualizador-previa"></div>
+  </dialog>
+
+  <!-- usado só na hora de imprimir / baixar em PDF -->
+  <div id="area-impressao" aria-hidden="true"></div>
+  <div class="aviso-cert" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="../src/js/curso.js"></script>
+  <script src="../src/js/pixel.js"></script>
+  <script src="../src/js/personagens.js"></script>
+  <script src="../src/js/medalhas.js"></script>
+  <script src="../src/js/app.js"></script>
+  <script src="../src/js/certificados.js"></script>
+</body>
+</html>

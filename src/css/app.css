@@ -267,3 +267,42 @@ span.medalha--bloqueada { filter: grayscale(1); opacity: .4; }
   .mundo__chip { font-size: .72rem; padding: 4px 9px; }
   .mundo__chip--nome { margin-right: 0; width: 100%; text-align: center; }
 }
+
+/* =========================================================
+   NOTEBOOKS E TELAS MENORES
+   ========================================================= */
+/* notebook (1150–1366px de largura): menu um pouco mais estreito */
+@media (max-width: 1366px) and (min-width: 901px) {
+  :root { --menu-largura: 224px; }
+  .sidebar__item { padding-inline: 14px; font-size: .92rem; }
+}
+/* notebook pequeno ou com zoom do Windows em 125%/150% (901–1150px):
+   o menu vira uma coluna só de ícones (o nome aparece ao passar o mouse) */
+@media (max-width: 1150px) and (min-width: 901px) {
+  :root { --menu-largura: 72px; }
+  .app { gap: 12px; padding: 10px 12px 10px 10px; }
+  .sidebar { align-items: center; gap: 18px; padding: 16px 8px; }
+  .sidebar__logo span { font-size: 0; }
+  .sidebar__logo span b { font-size: 1.7rem; }
+  .sidebar__logo img { width: 36px; }
+  .sidebar__nav { align-items: center; }
+  .sidebar__item, .sidebar__sair, .sidebar__tema { justify-content: center; width: 48px; height: 44px; padding: 0; font-size: 0; gap: 0; }
+  .sidebar__tema { margin-top: 0; }
+  .sidebar__tema span { display: none; }
+  .sidebar__meta { display: none; }
+  .sidebar__sair { margin-top: auto; }
+}
+/* tela baixa (notebook de 768px ou menos de altura): menu mais compacto */
+@media (max-height: 820px) and (min-width: 901px) {
+  .sidebar { gap: 16px; padding-block: 16px 12px; }
+  .sidebar__logo { font-size: 1.4rem; }
+  .sidebar__nav { gap: 3px; }
+  .sidebar__item { height: 40px; }
+  .sidebar__meta { gap: 6px; padding: 12px; }
+  .sidebar__meta-frase { display: none; }
+  .sidebar__tema { margin-top: -8px; padding-block: 8px; }
+  .sidebar__sair { padding-block: 6px; }
+}
+@media (max-height: 640px) and (min-width: 901px) {
+  .sidebar__meta { display: none; }
+}

@@ -924,6 +924,16 @@ function piscarTecla(codigo, classe) {
     t._pisca = setTimeout(() => t.classList.remove(classe), classe === 'errou' ? 280 : 180);
   });
 }
+// Remove um efeito quando a animação acaba. Com "modo desempenho" / menos
+// movimento no sistema as animações ficam desligadas e o "animationend" nunca
+// chega: por isso também tem um relógio que remove depois de "ms".
+function sumirDepois(el, ms) {
+  let foi = false;
+  const tirar = () => { if (!foi) { foi = true; el.remove(); } };
+  el.addEventListener('animationend', (e) => { if (e.target === el) tirar(); });
+  setTimeout(tirar, ms);
+}
+
 function mostrarEstouro(texto, indice) {
   const letra = letras[indice];
   if (!letra) return;
@@ -934,14 +944,14 @@ function mostrarEstouro(texto, indice) {
   el.textContent = texto;
   el.style.left = `${r.left - caixa.left + r.width / 2}px`;
   el.style.top = `${r.top - caixa.top - 4}px`;
-  el.addEventListener('animationend', () => el.remove());
+  sumirDepois(el, 1100);
   pista.append(el);
 }
 function anunciar(texto) {
   const el = document.createElement('div');
   el.className = 'anuncio';
   el.textContent = texto;
-  el.addEventListener('animationend', () => el.remove());
+  sumirDepois(el, 1700);
   document.body.append(el);
 }
 
@@ -970,7 +980,7 @@ function mostrarPremio(premio) {
     c.style.background = cores[i % cores.length];
     el.append(c);
   }
-  el.addEventListener('animationend', (e) => { if (e.target === el) el.remove(); });
+  sumirDepois(el, 2800);
   document.body.append(el);
 }
 

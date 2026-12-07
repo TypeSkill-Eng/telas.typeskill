@@ -551,6 +551,21 @@
   .resultado *, .resultado { animation: none !important; transition: none !important; }
 }
 
+/* Menos movimento (modo desempenho do sistema / "Reduzir animações"):
+   os avisos e o cartão de prêmio aparecem PARADOS, no lugar certo, e o
+   praticar.js tira cada um da tela depois de alguns segundos. */
+@media (prefers-reduced-motion: reduce) {
+  .estouro, .anuncio, .premio-pop, .premio-pop .medalha, .toast-medalha { animation: none !important; }
+  .estouro, .anuncio, .premio-pop { transform: translate(-50%, 0); opacity: 1; }
+  .estouro { transform: translate(-50%, -16px); }
+  .confete { display: none; }
+}
+.sem-animacoes .estouro, .sem-animacoes .anuncio, .sem-animacoes .premio-pop,
+.sem-animacoes .premio-pop .medalha, .sem-animacoes .toast-medalha { animation: none !important; }
+.sem-animacoes .estouro, .sem-animacoes .anuncio, .sem-animacoes .premio-pop { transform: translate(-50%, 0); opacity: 1; }
+.sem-animacoes .estouro { transform: translate(-50%, -16px); }
+.sem-animacoes .confete { display: none; }
+
 /* ---------- 12. Telas menores ---------- */
 @media (max-width: 1200px) {
   /* a coluna de dados desce para baixo do teclado */
@@ -706,3 +721,50 @@
 
 .maos--classica .mao-junta { display: none; }
 .maos--classica .mao-detalhe { stroke: var(--traco); stroke-width: 2.4; }
+
+/* =========================================================
+   14. NOTEBOOKS: a prática inteira (texto + teclado + mãos) cabe na tela
+   ========================================================= */
+/* a coluna da direita (desempenho, combo, dicas) não estica mais a prática
+   deixando um vazio embaixo do teclado: ela rola sozinha quando não cabe */
+@media (min-width: 1201px) {
+  .dados { contain: size; overflow-y: auto; scrollbar-width: thin; padding-right: 2px; }
+}
+/* o teclado mede as teclas pela própria largura (unidade cqw), então
+   ele encolhe inteiro, sem deformar, e as mãos acompanham */
+.teclado-caixa { container-type: inline-size; }
+.teclado-abnt { grid-auto-rows: clamp(22px, 5.1cqw, 42px); }
+.k { font-size: clamp(.6rem, 1.6cqw, .86rem); }
+.k--funcao { font-size: clamp(.5rem, 1.2cqw, .68rem); }
+
+/* tela baixa (notebook com 768px de altura, ou zoom do Windows): tudo mais compacto */
+@media (max-height: 900px) and (min-width: 701px) {
+  .painel { padding: 12px 14px; gap: 8px 12px; }
+  .modo { gap: 10px; }
+  .modo__icone { width: 40px; height: 30px; }
+  .modo__icone svg { width: 36px; height: 36px; }
+  .modo h1 { font-size: 1.05rem; }
+  .chip-sequencia, .chip-xp { gap: 10px; padding: 5px 12px; }
+  .chip-sequencia__fogo { font-size: 1.3rem; }
+  .chip-xp { min-width: 140px; }
+  .opcoes { padding: 6px 4px; gap: 6px 0; }
+  .opcoes__grupo { gap: 5px; padding-inline: 8px; }
+  .opcoes__grupo > p { font-size: .66rem; }
+  .opcoes__botoes { gap: 4px; }
+  .opcoes__botoes button { padding: 6px 10px; font-size: .72rem; }
+  .pratica { padding: 8px 14px 0; }
+  .pratica__janela { margin-top: 6px; padding: 10px 22px 12px; border-radius: 24px; }
+  .texto-topo { margin-bottom: 4px; }
+  .pratica__texto { min-height: 4.9rem; }
+  .linha--atual { line-height: 1.6; }
+  .linha--proxima { line-height: 1.5; }
+  /* a largura do teclado acompanha a altura da tela */
+  .teclado-caixa { margin-top: 6px; padding: 8px 14px 22px 20px; max-width: min(820px, calc((100vh - 410px) * 2.3)); }
+  .teclado-abnt { gap: 5px; padding: 12px 14px; border-radius: 22px; }
+  .btn-pessego, .btn-laranja { min-height: 38px; padding-block: 6px; }
+  .painel__rodape { gap: 12px; }
+}
+@media (max-height: 700px) and (min-width: 701px) {
+  .painel__topo .chip-sequencia { display: none; }
+  .pratica__cabeca .rotulo { display: none; }
+}

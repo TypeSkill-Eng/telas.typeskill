@@ -6,6 +6,11 @@
 // 3. Confere se ganhou conquista nova (medalhas.js) e avisa.
 // =========================================================
 (function () {
+  // nome de cada item do menu ao passar o mouse (no menu só de ícones dos notebooks pequenos)
+  document.querySelectorAll('.sidebar__item, .sidebar__sair').forEach(function (a) {
+    if (!a.title) a.title = a.textContent.trim();
+  });
+
   document.querySelectorAll('[aria-disabled="true"]').forEach(function (a) {
     a.addEventListener('click', function (e) { e.preventDefault(); });
   });

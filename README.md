@@ -2,12 +2,6 @@
 
 > Aprenda a digitar jogando. Complete missões, ganhe XP, faça combos e suba de nível.
 
-Site de treino de digitação gamificado, feito com **HTML, CSS e JavaScript puro** (ainda sem banco de dados).
-
-**Site no ar:** _cole aqui o link da Vercel_
-
----
-
 ## Estrutura de pastas
 
 ```
